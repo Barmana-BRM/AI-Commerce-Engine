@@ -1,59 +1,182 @@
-# Nexus: AI-Powered Event-Driven E-Commerce Platform
+<div align="center">
 
-![Architecture](https://img.shields.io/badge/Architecture-Event--Driven-blue.svg)
-![Microservices](https://img.shields.io/badge/Microservices-Spring%20Boot%20%7C%20Flask-green.svg)
-![Messaging](https://img.shields.io/badge/Messaging-Apache%20Kafka-red.svg)
-![Database](https://img.shields.io/badge/Database-PostgreSQL%20%7C%20Redis-orange.svg)
+# 🚀 Nexus — AI Commerce Engine
 
-Nexus is a scalable, distributed e-commerce platform demonstrating modern microservice architecture. It features a Java Spring Boot backend, a Python-based Machine Learning recommendation engine, and a React frontend, all communicating asynchronously via Apache Kafka.
+**An event-driven commerce platform combining Spring Boot, Kafka, PostgreSQL, Redis, React and a Python recommendation service.**
 
-## 🚀 Key Features
+<img alt="Languages" src="https://img.shields.io/badge/docs-English_·_فارسی_·_العربية-2563eb?style=for-the-badge">
+<img alt="Architecture" src="https://img.shields.io/badge/architecture-Mermaid-7c3aed?style=for-the-badge">
+<img alt="Organization" src="https://img.shields.io/badge/org-Barmana--BRM-0f172a?style=for-the-badge">
 
-- **Event-Driven Architecture**: Uses Apache Kafka (KRaft mode) to decouple order processing from inventory management and AI model training.
-- **Machine Learning Integration**: A Python microservice constantly consumes order streams to retrain a Scikit-Learn Collaborative Filtering model in real-time.
-- **High-Performance Caching**: Implements Redis to cache product catalogs and heavily computed AI similarity matrices, dropping query latency to <5ms.
-- **Modern UI**: A premium, glassmorphism-inspired React dashboard with dynamic shopping cart state and real-time Kafka event simulation.
-- **Security**: Stateless JSON Web Token (JWT) authentication and Role-Based Access Control (RBAC).
+[English](#english) · [فارسی](#فارسی) · [العربية](#العربية) · [Build Guide](./BUILD.md)
 
-## 🛠️ Technology Stack
+</div>
 
-| Component | Technology | Description |
-|-----------|------------|-------------|
-| **Frontend** | React, Vite, CSS3 | Sleek dashboard with bulk-checkout and training visualizers. |
-| **Core API** | Java 17, Spring Boot 3 | Handles Auth, Products, and Order orchestration. |
-| **AI Engine** | Python, Flask, Pandas | Generates cosine similarity matrices for recommendations. |
-| **Message Broker**| Apache Kafka | Handles `order-events` streams asynchronously. |
-| **Database** | PostgreSQL | Persistent relational storage for Users, Products, and Orders. |
-| **Cache** | Redis | In-memory store for high-frequency ML data retrieval. |
+> [!IMPORTANT]
+> **Verified repository status:** Functional multi-service demo; production hardening required
 
-## ⚙️ Local Development Setup
+## 🧭 Architecture
 
-1. **Start the Infrastructure**
-   ```bash
-   docker-compose up -d
-   ```
-   *This spins up PostgreSQL, Redis, and Apache Kafka on your local network.*
+```mermaid
+flowchart LR
+  U[Web user] --> FE[React] --> API[Spring Boot API]
+API --> PG[(PostgreSQL)]
+API --> R[(Redis)]
+API --> K{{Kafka order-events}} --> AI[Python recommender]
+AI --> R
+```
 
-2. **Start the Java API (Backend)**
-   ```bash
-   cd ecommerce-backend
-   ./mvnw spring-boot:run
-   ```
+---
 
-3. **Start the AI Engine (Python)**
-   ```bash
-   cd recommendation-service
-   pip install -r requirements.txt
-   python app.py
-   ```
+## English
 
-4. **Start the Frontend (React)**
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
+### 📌 Overview
 
-## 🧠 How the AI Engine Works
+An event-driven commerce platform combining Spring Boot, Kafka, PostgreSQL, Redis, React and a Python recommendation service.
 
-When a user places an order, the Java backend persists the order to Postgres and immediately fires a JSON event to the `order-events` Kafka topic. The Python service, running a background consumer thread, ingests this event and dynamically updates an in-memory Pandas interaction matrix. It then leverages `Scikit-Learn` to calculate new Cosine Similarity scores across all users and invalidates the stale Redis cache, ensuring the next API request fetches ultra-personalized, real-time recommendations.
+This README is based on the current public source, dependency manifests, container files and runnable entry points. Implemented functionality is separated from roadmap claims, and known limitations are recorded instead of being hidden behind generic setup instructions.
+
+### ✨ Core capabilities
+
+- JWT and role-based access
+- Product, order and inventory orchestration
+- Kafka order events
+- Collaborative-filtering recommendations
+
+### 🧱 Technology stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19.2.5, Vite 8 |
+| Core API | Java 17, Spring Boot 3.2.3 |
+| AI | Python, Flask, Pandas, scikit-learn |
+| Data | PostgreSQL 15, Redis, Kafka, Docker Compose |
+
+### 🔄 Operating model
+
+1. Prepare the runtime and external services documented in [BUILD.md](./BUILD.md).
+2. Configure secrets in local environment files or a secret manager; never commit them.
+3. Start infrastructure and backend services before the user interface in multi-service projects.
+4. Validate health checks, migrations, model files and provider connectivity.
+5. Run tests and domain-specific validation before producing a release artifact.
+
+### 🔐 Security, quality and limitations
+
+- Development credentials in Compose must be replaced
+- Kafka currently advertises localhost
+
+### 🛠 Build and deployment
+
+Use **[BUILD.md](./BUILD.md)** for verified prerequisites, development commands, production build steps, tests and troubleshooting.
+
+### 📄 Attribution and license
+
+Verify the repository LICENSE and all third-party notices before redistribution or commercial use.
+
+---
+
+## فارسی
+
+### 📌 معرفی پروژه
+
+پلتفرم تجارت الکترونیک رویدادمحور با Spring Boot، Kafka، PostgreSQL، Redis، React و سرویس پیشنهاددهنده پایتون.
+
+این مستند بر اساس سورس عمومی فعلی، فایل‌های وابستگی، تنظیمات کانتینر و نقاط ورود قابل مشاهده تهیه شده است. قابلیت‌های پیاده‌سازی‌شده از موارد نقشه راه جدا شده‌اند و محدودیت‌های واقعی Build به‌صورت شفاف ثبت شده‌اند.
+
+### ✨ قابلیت‌های اصلی
+
+- احراز هویت JWT و دسترسی نقش‌محور
+- مدیریت محصول، سفارش و موجودی
+- رویدادهای سفارش Kafka
+- پیشنهاددهی Collaborative Filtering
+
+### 🧱 پشته فناوری
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19.2.5, Vite 8 |
+| Core API | Java 17, Spring Boot 3.2.3 |
+| AI | Python, Flask, Pandas, scikit-learn |
+| Data | PostgreSQL 15, Redis, Kafka, Docker Compose |
+
+### 🔄 روند اجرا
+
+۱. پیش‌نیازها و سرویس‌های بیرونی مندرج در [BUILD.md](./BUILD.md) را آماده کنید.  
+۲. کلیدها را فقط در فایل محیطی خارج از Git یا Secret Manager نگه دارید.  
+۳. در پروژه چندسرویسی، ابتدا دیتابیس، صف و بک‌اند و سپس رابط کاربری را اجرا کنید.  
+۴. Health Check، Migration، فایل مدل و اتصال Providerها را بررسی کنید.  
+۵. پیش از انتشار، تست فنی و اعتبارسنجی تخصصی حوزه را انجام دهید.
+
+### 🔐 امنیت و محدودیت
+
+- نسخه Runtime و Dependencyها را با Lockfile تثبیت کنید.
+- اطلاعات شخصی، فایل آپلودی، کلید API و داده واقعی نباید وارد مخزن عمومی شود.
+- ادعاهای دقت، امنیت یا آمادگی Production باید در محیط هدف دوباره ارزیابی شوند.
+- محدودیت‌های اختصاصی پروژه در بخش انگلیسی بالا و `BUILD.md` ثبت شده‌اند.
+
+### 🛠 نصب و Build
+
+راهنمای کامل و دستورات قابل کپی در **[BUILD.md](./BUILD.md)** قرار دارد.
+
+### 📄 مجوز و مالکیت
+
+فایل `LICENSE`، اعتبار توسعه‌دهندگان اصلی و مجوز کتابخانه‌های ثالث باید حفظ شود. در پروژه‌های upstream یا fork، مالکیت به سازمان بارمانا منتقل نمی‌شود.
+
+---
+
+## العربية
+
+### 📌 نظرة عامة
+
+منصة تجارة إلكترونية قائمة على الأحداث تجمع Spring Boot وKafka وPostgreSQL وRedis وReact وخدمة توصيات بايثون.
+
+أُعد هذا التوثيق اعتماداً على المصدر العام الحالي وملفات التبعيات والحاويات ونقاط التشغيل المتاحة. وهو يميز بين الوظائف المنفذة وخارطة الطريق ويذكر قيود البناء الفعلية بوضوح.
+
+### ✨ القدرات الأساسية
+
+- مصادقة JWT وصلاحيات حسب الدور
+- تنسيق المنتجات والطلبات والمخزون
+- أحداث الطلب عبر Kafka
+- توصيات Collaborative Filtering
+
+### 🧱 التقنيات
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19.2.5, Vite 8 |
+| Core API | Java 17, Spring Boot 3.2.3 |
+| AI | Python, Flask, Pandas, scikit-learn |
+| Data | PostgreSQL 15, Redis, Kafka, Docker Compose |
+
+### 🔄 مسار التشغيل
+
+١. جهز المتطلبات والخدمات الخارجية الواردة في [BUILD.md](./BUILD.md).  
+٢. احتفظ بالأسرار في ملف بيئة غير متتبع أو مدير أسرار.  
+٣. شغّل قواعد البيانات والطوابير والخلفية قبل الواجهة في الأنظمة متعددة الخدمات.  
+٤. تحقق من الصحة والترحيلات وملفات النماذج واتصال المزوّدين.  
+٥. نفذ الاختبارات والتحقق المتخصص قبل إصدار نسخة للنشر.
+
+### 🔐 الأمان والقيود
+
+- ثبّت إصدارات التشغيل والتبعيات بملفات القفل.
+- لا تضع بيانات شخصية أو ملفات مرفوعة أو مفاتيح API في مستودع عام.
+- أعد التحقق من ادعاءات الدقة والأمان والجاهزية في بيئة الهدف.
+- القيود الخاصة بالمشروع موثقة في القسم الإنجليزي و`BUILD.md`.
+
+### 🛠 البناء والنشر
+
+توجد التعليمات الكاملة والأوامر القابلة للنسخ في **[BUILD.md](./BUILD.md)**.
+
+### 📄 النسب والترخيص
+
+يجب الحفاظ على `LICENSE` وحقوق المطورين الأصليين وتراخيص المكونات الخارجية. وجود نسخة أو fork لا ينقل ملكية المصدر إلى Barmana-BRM.
+
+
+
+---
+
+<div align="center">
+
+Made documentation-ready for the public portfolio of **Barmana-BRM**
+
+</div>
